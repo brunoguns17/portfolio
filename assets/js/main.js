@@ -117,7 +117,7 @@
           </div>
         </div>
       </article>`).join("")
-      : `<p class="empty">Nenhum projeto encontrado para “${esc(state.query)}”. <button class="btn btn--sm" type="button" data-reset>Limpar filtros</button></p>`;
+      : `<p class="empty">Nenhum projeto encontrado para "${esc(state.query)}". <button class="btn btn--sm" type="button" data-reset>Limpar filtros</button></p>`;
     $("#grid-status").textContent = `${list.length} projeto${list.length === 1 ? "" : "s"} exibido${list.length === 1 ? "" : "s"}`;
   }
 

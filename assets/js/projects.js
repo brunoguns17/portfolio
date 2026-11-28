@@ -112,11 +112,11 @@ window.PROJECTS = [
     year: 2026,
     category: "desktop",
     featured: true,
-    summary: "Plugin de guitarra (VST3 e Standalone) com a cadeia completa: 7 amplificadores, pedais, gabinete com IRs e efeitos — tudo numa janela.",
+    summary: "Plugin de guitarra (VST3 e Standalone) com a cadeia completa de 7 amplificadores, pedais, gabinete com IRs e efeitos, tudo numa janela só.",
     description: [
-      "Simulador completo de rig de guitarra para Windows, distribuído como plugin VST3 e como aplicativo Standalone com suporte a ASIO. A cadeia de sinal tem 9 blocos — Drop + Gate, compressor, overdrive, amplificador, EQ de 7 bandas, carregador de IR, modulação, delay com solo boost e reverb — cada um ligado por footswitch, como numa pedaleira real.",
+      "Simulador de rig de guitarra para Windows, distribuído como plugin VST3 e como aplicativo Standalone com suporte a ASIO. A cadeia de sinal tem 9 blocos, cada um ligado por um footswitch, como numa pedaleira: Drop + Gate, compressor, overdrive, amplificador, EQ de 7 bandas, carregador de IR, modulação, delay com solo boost e reverb.",
       "São 7 amplificadores inspirados em clássicos do rock e do metal (Dual Rectifier, JCM800, JMP-1, Friedman, Jubilee, SVT e Bogner), 6 overdrives/distorções, 31 respostas de impulso (IRs) de fábrica para os gabinetes e suporte a IRs próprios em .wav, além de afinador, presets e zoom da interface.",
-      "Toda a interface foi desenhada para reproduzir os painéis dos equipamentos reais, e o processamento de áudio (DSP) foi escrito do zero em C++ sobre o framework JUCE.",
+      "Desenhei a interface para reproduzir os painéis dos equipamentos reais e escrevi o processamento de áudio (DSP) do zero, em C++ com o framework JUCE.",
     ],
     highlights: [
       "Cadeia de 9 blocos com footswitches, afinador e presets",
@@ -140,14 +140,14 @@ window.PROJECTS = [
     year: 2026,
     category: "desktop",
     featured: true,
-    summary: "Driver ASIO universal para Windows sobre WASAPI Low Latency — uma alternativa moderna ao ASIO4ALL.",
+    summary: "Driver ASIO universal para Windows, feito sobre o WASAPI Low Latency, como alternativa moderna ao ASIO4ALL.",
     description: [
       "Driver ASIO escrito em C++ (servidor COM in-process 64 e 32 bits) para Windows 10 e 11, construído sobre a API nativa WASAPI e compatível com a especificação binária do Steinberg ASIO SDK 2.3.",
-      "Permite usar uma DAW (Reaper, FL Studio, Ableton) e o áudio do Windows (YouTube, Spotify, Discord) ao mesmo tempo, com latência ultrabaixa — sem o “monopólio” da placa de som e sem o famoso “X vermelho” do ASIO4ALL.",
-      "Inclui painel de controle gráfico Win32, atualizador automático que consulta as releases do GitHub e instalador gráfico gerado com Inno Setup.",
+      "Com ele dá para usar uma DAW (Reaper, FL Studio, Ableton) e o áudio do Windows (YouTube, Spotify, Discord) ao mesmo tempo, com latência ultrabaixa. A placa de som não fica presa a um programa só, e o \"X vermelho\" do ASIO4ALL não aparece.",
+      "Tem painel de controle gráfico em Win32, atualizador automático que consulta as releases do GitHub e instalador gráfico feito com Inno Setup.",
     ],
     highlights: [
-      "Loop event-driven sem alocações na thread de tempo real, registrado no MMCSS com perfil “Pro Audio”",
+      "Loop event-driven sem alocações na thread de tempo real, registrado no MMCSS com perfil \"Pro Audio\"",
       "Calibração automática de buffer conforme o hardware e FIFO de entrada com reamostrador sinc + Kaiser",
       "Conversão automática de sample rate (44,1 ↔ 48 kHz) e compensação de volume do Windows",
       "Build com CMake/MSVC e instalador de um clique (.bat + Inno Setup)",
@@ -188,10 +188,10 @@ window.PROJECTS = [
     year: 2025,
     category: "mobile",
     featured: true,
-    summary: "App de pads para disparar samples ao vivo — feito por músicos, para músicos.",
+    summary: "App de pads para disparar samples ao vivo. Feito por músicos, para músicos.",
     description: [
-      "Aplicativo mobile criado para resolver um problema real de palco: disparar samples ao vivo de forma simples e sem falhas. Você carrega o som, toca, e ele funciona.",
-      "Possui motor de áudio próprio em hook (useAudioEngine), mixer master, projetos salvos localmente, personalização de cores dos pads e navegação por drawer.",
+      "App para disparar samples ao vivo sem falhar no meio do show. Você carrega o som, toca, e ele funciona.",
+      "Tem motor de áudio próprio em um hook (useAudioEngine), mixer master, projetos salvos no aparelho, cores personalizáveis para os pads e navegação por drawer.",
     ],
     highlights: [
       "Motor de áudio com expo-av e importação de arquivos do aparelho",
@@ -212,8 +212,8 @@ window.PROJECTS = [
     category: "mobile",
     summary: "App para organizar shows e eventos com local, imagens e informações essenciais.",
     description: [
-      "Aplicativo para facilitar o gerenciamento de shows e eventos, com uma experiência simples e responsiva para cadastrar, editar e consultar apresentações.",
-      "Usa banco local Realm para funcionar offline, captura de localização do evento, seleção de imagens e campos com máscara de entrada.",
+      "App para cadastrar, editar e consultar shows e eventos.",
+      "Usa o banco local Realm para funcionar offline, pega a localização do evento, permite escolher imagens e tem campos com máscara de entrada.",
     ],
     tech: ["TypeScript", "React Native", "Expo", "Realm", "Geolocalização", "React Navigation"],
     images: [],
@@ -304,7 +304,7 @@ window.PROJECTS = [
     category: "mobile",
     summary: "App de nutrição que calcula a Necessidade Energética Estimada (EER) em kcal.",
     description: [
-      "Aplicativo voltado para a área de nutrição: a partir de sexo, idade, coeficiente de atividade física (CAF), peso e altura, calcula a Necessidade Energética Estimada (EER) em quilocalorias.",
+      "App de nutrição que calcula a Necessidade Energética Estimada (EER) em quilocalorias a partir de sexo, idade, coeficiente de atividade física (CAF), peso e altura.",
       "Meu primeiro app com React Native e Expo.",
     ],
     tech: ["React Native", "Expo", "JavaScript"],
@@ -336,7 +336,7 @@ window.PROJECTS = [
     repo: "Trabalho-01-de-FUP---Geme-Turtle",
     year: 2022,
     category: "academico",
-    summary: "Jogo estilo “snake” no espaço, feito em Python com turtle.",
+    summary: "Jogo estilo \"snake\" no espaço, feito em Python com turtle.",
     description: [
       "Primeiro trabalho de Fundamentos de Programação: um jogo em que a tartaruga percorre o espaço coletando itens, com placar, sons de início, coleta e game over.",
     ],
