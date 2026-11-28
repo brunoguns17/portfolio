@@ -248,7 +248,6 @@ window.PROJECTS = [
     tech: ["HTML", "CSS", "Bootstrap", "Vercel"],
     images: [],
     cover: { hue: 210, code: `&lt;<span class="k">section</span> class=<span class="s">"jumbotron"</span>&gt;\n  &lt;<span class="k">h1</span>&gt;Bruno Gustavo&lt;/<span class="k">h1</span>&gt;\n  &lt;<span class="k">p</span>&gt;Software Developer&lt;/<span class="k">p</span>&gt;\n&lt;/<span class="k">section</span>&gt;` },
-    live: "https://meu-site-sage-three.vercel.app",
   },
   {
     id: "imhere",
