@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Design System — Bruno Gustavo
+   Tokens: a única fonte de verdade para cor, tipografia, espaço, forma e
+   movimento. Componentes nunca usam valores "soltos" — sempre um token.
+   Conceito visual: "estúdio de sinal" — painel escuro de equipamento, acento
+   roxo elétrico com verde de sinal, rótulos em monoespaçada como etiquetas.
+   ========================================================================== */
+
+:root {
+  /* ---------- Paleta primitiva (não usar direto nos componentes) ---------- */
+  --violet-300: #c4b5fd;
+  --violet-400: #a78bfa;
+  --violet-500: #8b5cf6;
+  --violet-600: #7c3aed;
+  --violet-700: #6d28d9;
+  --green-400: #3ddc97;
+  --green-600: #13a06a;
+  --red-400:   #ff6b6b;
+
+  /* Neutros levemente violeta */
+  --ink-950: #0a0910;
+  --ink-900: #110f1a;
+  --ink-850: #171423;
+  --ink-800: #1e1a2d;
+  --ink-700: #2b2640;
+  --ink-600: #3b3556;
+  --ink-400: #78718f;
+  --ink-300: #a39cb8;
+  --ink-200: #cdc8dc;
+  --ink-100: #eeebf7;
+  --paper-50: #f9f8fd;
+  --paper-100: #f1eff9;
+  --paper-200: #e5e1f2;
+
+  /* ---------- Tokens semânticos — tema escuro (padrão) ---------- */
+  --color-bg:            var(--ink-950);
+  --color-surface:       var(--ink-900);
+  --color-surface-2:     var(--ink-850);
+  --color-surface-3:     var(--ink-800);
+  --color-border:        var(--ink-700);
+  --color-border-strong: var(--ink-600);
+  --color-text:          var(--ink-100);
+  --color-text-muted:    var(--ink-300);
+  --color-text-subtle:   var(--ink-400);
+  --color-accent:        var(--violet-400);
+  --color-accent-strong: var(--violet-300);
+  --color-accent-ink:    var(--ink-950);      /* texto sobre o acento */
+  --color-accent-soft:   rgb(167 139 250 / 0.13);
+  --color-signal:        var(--green-400);    /* "ao vivo", status ok */
+  --color-danger:        var(--red-400);
+  --color-focus:         var(--violet-300);
+  --color-overlay:       rgb(6 5 10 / 0.78);
+  --grid-line:           rgb(196 181 253 / 0.04);
+  --meter-from:          var(--violet-700);   /* barras: roxo → violeta */
+  --meter-to:            var(--violet-300);
+
+  /* ---------- Tipografia ---------- */
+  --font-display: "Roboto", "Segoe UI", system-ui, sans-serif;
+  --font-body:    "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Escala fluida (min @ 360px → max @ 1280px) */
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-xl:   clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl:  clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+  --text-3xl:  clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-hero: clamp(2.75rem, 1.6rem + 5.4vw, 6rem);
+
+  --leading-tight: 1.05;
+  --leading-snug:  1.25;
+  --leading-body:  1.6;
+  --tracking-tight: -0.03em;
+  --tracking-label: 0.08em;
+
+  /* ---------- Espaço (base 4px) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* ---------- Forma ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+
+  /* ---------- Elevação ---------- */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 24px 64px -16px rgb(0 0 0 / 0.75);
+  --glow-accent: 0 0 0 1px rgb(167 139 250 / 0.4), 0 10px 40px -10px rgb(139 92 246 / 0.45);
+
+  /* ---------- Layout ---------- */
+  --container: 1200px;
+  --container-narrow: 760px;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --header-h: 64px;
+
+  /* ---------- Movimento ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 480ms;
+
+  /* ---------- Camadas ---------- */
+  --z-header: 50;
+  --z-modal: 100;
+
+  color-scheme: dark;
+}
+
+/* ---------- Tema claro ---------- */
+[data-theme="light"] {
+  --color-bg:            var(--paper-50);
+  --color-surface:       #ffffff;
+  --color-surface-2:     var(--paper-100);
+  --color-surface-3:     var(--paper-200);
+  --color-border:        #e0dbef;
+  --color-border-strong: #c3bad9;
+  --color-text:          #15111f;
+  --color-text-muted:    #544c69;
+  --color-text-subtle:   #736b88;
+  --color-accent:        var(--violet-600);
+  --color-accent-strong: var(--violet-700);
+  --color-accent-ink:    #ffffff;
+  --color-accent-soft:   rgb(124 58 237 / 0.1);
+  --color-signal:        var(--green-600);
+  --color-focus:         var(--violet-600);
+  --color-overlay:       rgb(21 17 31 / 0.55);
+  --grid-line:           rgb(124 58 237 / 0.05);
+  --meter-from:          var(--violet-700);
+  --meter-to:            var(--violet-400);
+  --shadow-md: 0 8px 24px -10px rgb(40 20 80 / 0.18);
+  --shadow-lg: 0 24px 64px -20px rgb(40 20 80 / 0.28);
+  --glow-accent: 0 0 0 1px rgb(124 58 237 / 0.35), 0 10px 40px -12px rgb(124 58 237 / 0.35);
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

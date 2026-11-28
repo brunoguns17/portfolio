@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System — Bruno Gustavo</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-3); }
+    .swatch { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+    .swatch__color { height: 72px; border-bottom: 1px solid var(--color-border); }
+    .swatch__info { padding: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); display: grid; gap: 2px; }
+    .swatch__info span { color: var(--color-text-subtle); }
+    .ds-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .ds-type > * + * { margin-top: var(--space-4); }
+    .ds-type small { display: block; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-subtle); font-weight: 400; letter-spacing: 0; }
+    .space-bar { height: 14px; background: var(--color-accent); border-radius: 3px; }
+    .space-row { display: grid; grid-template-columns: 110px 1fr; gap: var(--space-4); align-items: center; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); }
+    .ds-block { display: grid; gap: var(--space-5); }
+    .ds-block h3 { font-size: var(--text-xl); }
+    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); list-style: none; padding: 0; }
+    .principles li { padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--text-sm); }
+    .principles strong { display: block; color: var(--color-text); font-family: var(--font-display); font-size: var(--text-lg); margin-bottom: var(--space-2); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">BG</span><span>design-system</span></a>
+      <nav class="nav" aria-label="Principal">
+        <a class="nav__link" href="index.html">← Voltar ao portfólio</a>
+        <button class="btn btn--ghost btn--icon" id="theme-toggle" type="button" aria-label="Alternar tema">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow">Design system · v1.0</span>
+          <h2>“Estúdio de sinal”</h2>
+          <p>Fundo de mesa de som, acento âmbar de VU meter e rótulos monoespaçados como etiquetas de equipamento. Todos os valores vivem em <code>assets/css/tokens.css</code>; componentes só consomem tokens semânticos.</p>
+        </header>
+        <ul class="principles">
+          <li><strong>Um acento, usado com intenção</strong>Âmbar só para ações primárias, foco e estados ativos. Nunca decorativo em blocos grandes.</li>
+          <li><strong>Conteúdo primeiro</strong>Fotos e descrições dos projetos são a estrela; a interface fica neutra ao redor.</li>
+          <li><strong>Acessível por padrão</strong>Contraste AA, foco visível, áreas de toque ≥ 44px, respeito a <code>prefers-reduced-motion</code> e tema claro/escuro.</li>
+          <li><strong>Movimento com propósito</strong>Transições curtas (140–480ms) com easing de saída; nada pisca sem motivo.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container ds-block">
+        <span class="eyebrow">Cor</span>
+        <h3>Tokens semânticos</h3>
+        <div class="ds-grid" id="swatches"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container ds-block ds-type">
+        <span class="eyebrow">Tipografia</span>
+        <h3>Roboto · Instrument Sans · JetBrains Mono</h3>
+        <div style="font-family:var(--font-display);font-weight:800;font-size:var(--text-hero);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight)">Hero <small>--text-hero · display 900</small></div>
+        <h2 style="font-size:var(--text-3xl)">Título de seção <small>--text-3xl · display 700</small></h2>
+        <h3 style="font-size:var(--text-2xl)">Título de card destaque <small>--text-2xl</small></h3>
+        <h4 style="font-size:var(--text-xl)">Título de card <small>--text-xl</small></h4>
+        <p style="font-size:var(--text-lg);color:var(--color-text-muted)">Parágrafo de apoio (lead) em Instrument Sans, com medida máxima de ~60 caracteres. <small>--text-lg · body</small></p>
+        <p>Texto corrido padrão com altura de linha 1.6 para leitura confortável. <small>--text-base · body</small></p>
+        <span class="eyebrow">Etiqueta / eyebrow</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container ds-block">
+        <span class="eyebrow">Espaço</span>
+        <h3>Escala base 4px</h3>
+        <div style="display:grid;gap:var(--space-2)" id="spaces"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container ds-block">
+        <span class="eyebrow">Componentes</span>
+        <h3>Botões</h3>
+        <div class="ds-row">
+          <button class="btn btn--primary">Primário</button>
+          <button class="btn">Secundário</button>
+          <button class="btn btn--ghost">Ghost</button>
+          <button class="btn btn--sm">Pequeno</button>
+        </div>
+        <h3>Tags de tecnologia</h3>
+        <ul class="tag-list">
+          <li class="tag"><span class="tag__dot" style="--_c:#f34b7d"></span>C++</li>
+          <li class="tag"><span class="tag__dot" style="--_c:#61dafb"></span>React Native</li>
+          <li class="tag"><span class="tag__dot" style="--_c:#3572a5"></span>Python</li>
+          <li class="tag"><span class="tag__dot" style="--_c:#3178c6"></span>TypeScript</li>
+        </ul>
+        <h3>Chips de filtro</h3>
+        <div class="ds-row">
+          <button class="chip" aria-pressed="true">Todos <span class="chip__count">15</span></button>
+          <button class="chip" aria-pressed="false">Mobile <span class="chip__count">7</span></button>
+          <button class="chip" aria-pressed="false">Web <span class="chip__count">1</span></button>
+        </div>
+        <h3>Campo de busca</h3>
+        <label class="field" style="max-width:340px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr-only">Buscar</span><input type="search" placeholder="Buscar…">
+        </label>
+        <h3>Capa gerada (projetos sem screenshot)</h3>
+        <div style="max-width:380px;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--color-border)">
+          <div class="gen-cover" style="--hue:200"><code class="gen-cover__code"><span class="k">def</span> exemplo():
+  <span class="k">return</span> <span class="s">"capa gerada"</span></code><span class="gen-cover__name">Projeto</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer__inner"><a href="index.html">← Voltar ao portfólio</a><span>tokens.css · styles.css</span></div></footer>
+
+  <script>
+    const tokens = ["bg","surface","surface-2","surface-3","border","border-strong","text","text-muted","text-subtle","accent","accent-strong","accent-soft","signal","danger"];
+    const sw = document.getElementById("swatches");
+    function paint() {
+      const cs = getComputedStyle(document.documentElement);
+      sw.innerHTML = tokens.map(t => {
+        const v = cs.getPropertyValue("--color-" + t).trim();
+        return `<div class="swatch"><div class="swatch__color" style="background:var(--color-${t})"></div><div class="swatch__info">--color-${t}<span>${v}</span></div></div>`;
+      }).join("");
+    }
+    paint();
+    document.getElementById("spaces").innerHTML = [1,2,3,4,5,6,7,8,9,10].map(n =>
+      `<div class="space-row">--space-${n}<div class="space-bar" style="width:var(--space-${n})"></div></div>`).join("");
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const r = document.documentElement;
+      r.dataset.theme = r.dataset.theme === "light" ? "dark" : "light";
+      localStorage.setItem("theme", r.dataset.theme);
+      paint();
+    });
+  </script>
+</body>
+</html>
