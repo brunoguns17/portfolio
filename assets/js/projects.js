@@ -20,6 +20,7 @@ window.TECH = {
   "Python":           { group: "Linguagens", color: "#3572a5", icon: "python" },
   "JavaScript":       { group: "Linguagens", color: "#f1e05a", icon: "javascript" },
   "TypeScript":       { group: "Linguagens", color: "#3178c6", icon: "typescript" },
+  "Kotlin":           { group: "Linguagens", color: "#7f52ff", icon: "kotlin" },
   "HTML":             { group: "Linguagens", color: "#e34c26", icon: "html" },
   "CSS":              { group: "Linguagens", color: "#663399", icon: "css" },
   "PowerShell":       { group: "Linguagens", color: "#5391fe", icon: "powershell" },
@@ -27,6 +28,11 @@ window.TECH = {
   "JUCE":             { group: "Frameworks & bibliotecas", color: "#8dc63f", icon: "juce", mono: true },
   "React Native":     { group: "Frameworks & bibliotecas", color: "#61dafb", icon: "react" },
   "Expo":             { group: "Frameworks & bibliotecas", color: "#a0a0a0", icon: "expo", mono: true },
+  "Jetpack Compose":  { group: "Frameworks & bibliotecas", color: "#4285f4", icon: "compose" },
+  "CameraX":          { group: "Frameworks & bibliotecas", color: "#3ddc84", icon: "android" },
+  "ML Kit":           { group: "Frameworks & bibliotecas", color: "#4285f4" },
+  "PDFBox":           { group: "Frameworks & bibliotecas", color: "#d22128" },
+  "Capacitor":        { group: "Frameworks & bibliotecas", color: "#119eff", icon: "capacitor" },
   "React Navigation": { group: "Frameworks & bibliotecas", color: "#8b5cf6" },
   "Zustand":          { group: "Frameworks & bibliotecas", color: "#c08a3e" },
   "Reanimated":       { group: "Frameworks & bibliotecas", color: "#782afe" },
@@ -87,9 +93,9 @@ window.TECH = {
    (inclui tecnologias de repositórios privados, como o backend Node/Express + PostgreSQL). */
 window.MURAL = [
   // Linguagens
-  "C++", "C", "Python", "Java", "JavaScript", "TypeScript", "Haskell", "HTML", "CSS",
+  "C++", "C", "Python", "Java", "Kotlin", "JavaScript", "TypeScript", "Haskell", "HTML", "CSS",
   // Frameworks & bibliotecas
-  "Node.js", "Express", "React", "React Native", "Expo", "JUCE", "Tailwind CSS", "Bootstrap", "Axios",
+  "Node.js", "Express", "React", "React Native", "Expo", "Jetpack Compose", "Capacitor", "JUCE", "Tailwind CSS", "Bootstrap", "Axios",
   // Bancos de dados
   "PostgreSQL", "MySQL", "SQLite", "Realm",
   // Versionamento
@@ -182,6 +188,64 @@ window.PROJECTS = [
     live: "https://ferramenta-slp.vercel.app",
   },
   {
+    id: "scanner-docs",
+    name: "Scanner Docs",
+    repo: null,              // repositório privado: sem links
+    private: true,
+    year: 2026,
+    category: "mobile",
+    featured: true,
+    summary: "App Android nativo que escaneia papéis com a câmera, reconhece o texto no próprio aparelho e edita PDF e Word.",
+    description: [
+      "Scanner de documentos para Android 9 ou mais novo, escrito em Kotlin com Jetpack Compose. A câmera mostra o contorno da folha ao vivo e dispara sozinha quando a página está firme. Depois dá para ajustar o recorte, aplicar filtros e salvar em PDF com texto pesquisável ou em Word.",
+      "O app também abre documentos prontos: no PDF, dá para selecionar palavras, marcar em 4 cores, alterar, apagar e copiar texto. No editor, há negrito, itálico, sublinhado e localizar e substituir. Ele lê ainda DOC, ODT, RTF, HTML, XLSX e PPTX, e salva uma cópia do texto em Word.",
+      "O reconhecimento de texto e as conversões rodam no celular. A detecção da folha, os filtros de imagem e a leitura dos formatos de documento são código Kotlin meu, coberto por testes.",
+    ],
+    highlights: [
+      "Detecção de bordas ao vivo, disparo automático e correção de perspectiva",
+      "OCR no aparelho e PDF com texto pesquisável",
+      "Marca-texto e edição de texto direto no PDF",
+      "10 opções de filtro, incluindo a que remove sombras e deixa o papel branco",
+    ],
+    tech: ["Kotlin", "Jetpack Compose", "CameraX", "ML Kit", "PDFBox"],
+    images: [
+      { src: "assets/img/projects/scannerdocs-capa.jpg", alt: "Três telas do Scanner Docs: recorte da folha, filtros e PDF com palavras marcadas" },
+      { src: "assets/img/projects/scannerdocs-recorte.jpg", alt: "Scanner Docs com as bordas de uma folha fotografada detectadas automaticamente" },
+      { src: "assets/img/projects/scannerdocs-filtros.jpg", alt: "Filtro Escaneado aplicado à foto, com o papel branco e sem sombras" },
+      { src: "assets/img/projects/scannerdocs-pdf.jpg", alt: "PDF aberto no Scanner Docs com palavras marcadas em amarelo e verde" },
+      { src: "assets/img/projects/scannerdocs-lista.jpg", alt: "Lista de documentos do Scanner Docs com prévia da primeira página" },
+    ],
+  },
+  {
+    id: "agenda-estudio",
+    name: "Agenda do Estúdio",
+    repo: null,              // código não publicado: sem links
+    private: true,
+    year: 2026,
+    category: "mobile",
+    featured: true,
+    summary: "App Android para tatuadores: sessões, clientes, pagamentos e relatórios, tudo offline e guardado no próprio celular.",
+    description: [
+      "Agenda para estúdio de tatuagem que acompanha projetos feitos em várias sessões: quantas faltam, quanto já foi pago e quando é a próxima. O app não deixa marcar dois clientes no mesmo horário e já conta o tempo de higienização da bancada.",
+      "Não tem servidor nem mensalidade. Os dados ficam em um banco SQLite no aparelho, com backup em arquivo e bloqueio opcional por digital ou PIN. O lembrete toca mesmo com o app fechado e abre o WhatsApp com a mensagem do cliente pronta para enviar.",
+      "A interface é feita em React e TypeScript e vira app Android com o Capacitor. Um roteador local responde às telas como se fosse uma API, e as regras de negócio têm testes automatizados.",
+    ],
+    highlights: [
+      "Projetos com várias sessões, progresso e controle de pagamento",
+      "Lembretes pelo alarme do Android e mensagem pronta no WhatsApp",
+      "Relatórios por período, com exportação em PDF",
+      "Funciona offline, com backup e bloqueio por digital ou PIN",
+    ],
+    tech: ["TypeScript", "React", "Capacitor", "SQLite", "Vite"],
+    images: [
+      { src: "assets/img/projects/agendaestudio-capa.jpg", alt: "Três telas da Agenda do Estúdio: agenda do dia, projeto e relatórios, com dados fictícios" },
+      { src: "assets/img/projects/agendaestudio-agenda.jpg", alt: "Agenda do dia com três sessões de tatuagem marcadas" },
+      { src: "assets/img/projects/agendaestudio-projeto.jpg", alt: "Projeto de tatuagem com duas de quatro sessões finalizadas e valor já pago" },
+      { src: "assets/img/projects/agendaestudio-sessao.jpg", alt: "Detalhes de uma sessão com horário, cliente e pagamento" },
+      { src: "assets/img/projects/agendaestudio-relatorios.jpg", alt: "Relatório mensal com total faturado e divisão por forma de pagamento" },
+    ],
+  },
+  {
     id: "samplepads",
     name: "Sample Pads",
     repo: "Sample-Pads",
@@ -203,6 +267,26 @@ window.PROJECTS = [
     images: [
       { src: "assets/img/projects/samplepads.jpg", alt: "Logo do Sample Pads em neon rosa e roxo" },
     ],
+  },
+  {
+    id: "social-stigma",
+    name: "Social Stigma",
+    repo: "site-social-stigma",
+    year: 2026,
+    category: "web",
+    summary: "Site oficial da minha banda de nu metal, com vídeos, fotos, agenda e contato para shows.",
+    description: [
+      "Site da Social Stigma, banda de nu metal de Jaguaruana (CE) em que toco baixo. Quem quer contratar encontra vídeos ao vivo, os formatos de show, fotos, agenda e contato em uma página só.",
+      "Fiz em HTML, CSS e JavaScript puros, sem framework. Vídeos, agenda e integrantes ficam em um arquivo de configuração, e um script em Python prepara as fotos da galeria. O site tem dados estruturados, sitemap e llms.txt para buscadores e assistentes de IA.",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "Python", "Pillow", "Vercel"],
+    images: [
+      { src: "assets/img/projects/socialstigma-topo.jpg", alt: "Topo do site da Social Stigma com o logo da banda sobre foto de show" },
+      { src: "assets/img/projects/socialstigma-videos.jpg", alt: "Seção Ao vivo do site com vídeos da banda" },
+      { src: "assets/img/projects/socialstigma-shows.jpg", alt: "Seção Escolha o show com três formatos de apresentação" },
+      { src: "assets/img/projects/socialstigma-fotos.jpg", alt: "Galeria de fotos de shows da banda" },
+    ],
+    live: "https://www.socialstigma.com.br",
   },
   {
     id: "agenda-shows",
